@@ -1,0 +1,147 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello World</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(255, 255, 255, 0.18);
+      --panel: rgba(15, 23, 42, 0.62);
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --lime: #bef264;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.28), transparent 28rem),
+        radial-gradient(circle at 82% 24%, rgba(251, 113, 133, 0.24), transparent 26rem),
+        radial-gradient(circle at 52% 86%, rgba(190, 242, 100, 0.16), transparent 24rem),
+        linear-gradient(135deg, #020617 0%, #111827 48%, #172554 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle, black 0%, transparent 74%);
+    }
+
+    main {
+      width: min(92vw, 760px);
+      padding: clamp(2rem, 7vw, 5rem);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: 0 28px 90px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px);
+      text-align: center;
+      position: relative;
+    }
+
+    .spark {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 1.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, var(--cyan), var(--rose), var(--lime), var(--cyan));
+      box-shadow: 0 0 44px rgba(56, 189, 248, 0.28);
+      animation: float 4.6s ease-in-out infinite;
+    }
+
+    .spark span {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      border-radius: inherit;
+      background: #020617;
+      font-size: 2.25rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 12vw, 7.8rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 36rem;
+      margin: 1.3rem auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .shine {
+      background: linear-gradient(90deg, #ffffff, #93c5fd 35%, #fda4af 68%, #ffffff);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 2rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 0.92rem;
+    }
+
+    .dot {
+      width: 0.58rem;
+      height: 0.58rem;
+      border-radius: 999px;
+      background: var(--lime);
+      box-shadow: 0 0 18px var(--lime);
+    }
+
+    @keyframes shimmer {
+      to { background-position: -220% 0; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Hello world greeting">
+    <div class="spark" aria-hidden="true"><span>*</span></div>
+    <h1><span class="shine">Hello<br>World</span></h1>
+    <p>A tiny page with a little glass, glow, motion, and polish. Simple words, dressed up for their first appearance.</p>
+    <div class="pill"><span class="dot" aria-hidden="true"></span>Ready to shine</div>
+  </main>
+</body>
+</html>
