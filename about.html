@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f8fafc; --muted: #cbd5e1; --line: rgba(255,255,255,0.18); --panel: rgba(15,23,42,0.64); --cyan: #38bdf8; --rose: #fb7185; --lime: #bef264; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; overflow-x: hidden; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: radial-gradient(circle at 16% 20%, rgba(251,113,133,0.24), transparent 26rem), radial-gradient(circle at 84% 22%, rgba(56,189,248,0.25), transparent 28rem), radial-gradient(circle at 50% 88%, rgba(190,242,100,0.14), transparent 23rem), linear-gradient(135deg, #020617 0%, #111827 52%, #172554 100%); }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(circle, black 0%, transparent 74%); }
+    main { width: min(92vw, 790px); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid var(--line); border-radius: 28px; background: var(--panel); box-shadow: 0 28px 90px rgba(2,6,23,0.62), inset 0 1px 0 rgba(255,255,255,0.16); backdrop-filter: blur(22px); position: relative; }
+    nav { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-bottom: clamp(1.6rem, 5vw, 2.4rem); }
+    nav a { color: #e2e8f0; text-decoration: none; padding: 0.72rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.07); transition: transform 180ms ease, background 180ms ease, border-color 180ms ease; }
+    nav a:hover, nav a[aria-current="page"] { transform: translateY(-2px); background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.34); }
+    .eyebrow { color: var(--lime); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.78rem; }
+    h1 { margin: 0.6rem 0 0; font-size: clamp(2.7rem, 8vw, 5.8rem); line-height: 0.95; letter-spacing: 0; background: linear-gradient(90deg, #ffffff, #93c5fd 42%, #fda4af); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 2rem; }
+    .card { min-height: 128px; padding: 1rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,0.07); }
+    .card strong { display: block; margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .card span { color: var(--muted); line-height: 1.5; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main aria-label="About this site">
+    <nav aria-label="Primary navigation">
+      <a href="hello-world.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="eyebrow">About</div>
+    <h1>Small page, big entrance.</h1>
+    <p>This mini site started as a hello world and grew into a stylish little corner of the web. It is simple, bright, and built to feel polished without needing anything more than HTML and CSS.</p>
+    <section class="grid" aria-label="Highlights">
+      <div class="card"><strong>Clean</strong><span>Readable structure with no extra setup required.</span></div>
+      <div class="card"><strong>Fancy</strong><span>Glass panels, glow, and soft motion-inspired depth.</span></div>
+      <div class="card"><strong>Linked</strong><span>Home, About, and Contact all travel together.</span></div>
+    </section>
+  </main>
+</body>
+</html>
